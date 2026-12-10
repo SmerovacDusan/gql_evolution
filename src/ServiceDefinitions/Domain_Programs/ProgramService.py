@@ -14,7 +14,9 @@ from src.ServiceDefinitions.ServiceContext import ServiceContext
 class ProgramService(BaseService[IDLoader[ProgramModel]]):
     @classmethod
     async def getLoader(cls, ctx: ServiceContext) -> IDLoader[ProgramModel]:
-        return ctx.loaders.ProgramModel
+        result = ctx.loaders.ProgramModel
+        print(f"ProgramService.getLoader called, returning loader: {result}", flush=True)
+        return result
 
     @classmethod
     async def GetByProvider(cls, ctx: ServiceContext, provider_id):

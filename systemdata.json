@@ -6,7 +6,9 @@
             "name": "test_program",
             "label": "Test program",
             "description": "Program na podporu výzkumných projektů",
-            "website": "https://example.com/program"
+            "website": "https://example.com/program",
+            "rbacobject_id": "d75d64a4-bf5f-43c5-9c14-8fda7aff6c09"
+            
         },
         {
             "id": "bc6936a7-9b09-45cd-9102-09c86b66d655",
@@ -14,7 +16,8 @@
             "name": "test_program_2",
             "label": "Test program 2",
             "description": "Program na podporu výzkumných projektů 2",
-            "website": "https://example.com/program/2"
+            "website": "https://example.com/program/2",
+            "rbacobject_id": "d75d64a4-bf5f-43c5-9c14-8fda7aff6c09"
         }
     ],
     "calls": [
