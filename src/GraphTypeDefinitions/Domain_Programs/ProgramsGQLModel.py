@@ -118,12 +118,12 @@ class ProgramInsertGQLModel(InputModelMixin):
         default=None,
     )
 
-    createdby_id: strawberry.Private[IDType] = None
-    rbacobject_id: strawberry.Private[IDType] = None
+    createdby_id: strawberry.Private[typing.Optional[IDType]] = None
+    rbacobject_id: strawberry.Private[typing.Optional[IDType]] = None
 
 
 @strawberry.input(description="Input type for updating a Program")
-class ProgramUpdateGQLModel:
+class ProgramUpdateGQLModel(InputModelMixin):
     id: IDType = strawberry.field(description="Program ID")
 
     lastchange: datetime.datetime = strawberry.field(
@@ -155,7 +155,7 @@ class ProgramUpdateGQLModel:
         description="Program website",
     )
 
-    changedby_id: strawberry.Private[IDType] = None
+    changedby_id: strawberry.Private[typing.Optional[IDType]] = None
 
 
 @strawberry.input(description="Input type for deleting a Program")
@@ -217,7 +217,7 @@ class ProgramMutation:
         extensions=[
             UserAccessControlExtension[
                 UpdateError, ProgramGQLModel
-            ](roles=["plánovací administrátor"]),
+            ](roles=["administrátor","plánovací administrátor"]),
             UserRoleProviderExtension[UpdateError, ProgramGQLModel](),
             RbacProviderExtension[UpdateError, ProgramGQLModel](),
             LoadDataExtension[UpdateError, ProgramGQLModel](),
@@ -255,7 +255,7 @@ class ProgramMutation:
         extensions=[
             UserAccessControlExtension[
                 DeleteError, ProgramGQLModel
-            ](roles=["plánovací administrátor"]),
+            ](roles=["administrátor","plánovací administrátor"]),
             UserRoleProviderExtension[DeleteError, ProgramGQLModel](),
             RbacProviderExtension[DeleteError, ProgramGQLModel](),
             LoadDataExtension[DeleteError, ProgramGQLModel](),
