@@ -4,6 +4,7 @@ import logging
 import typing
 import uuid
 
+from pydantic_ai import result
 import sqlalchemy
 from uoishelpers.dataloaders.IDLoader import IDLoader
 
@@ -95,34 +96,13 @@ class BaseService(typing.Generic[T]):
     async def Update(cls, ctx, entity, extraValues=None) -> typing.Any:
         extraValues = extraValues or {}
         loader = await cls.getLoader(ctx)
-
-        db_model = getattr(loader, "dbModel", None)
-        session = getattr(loader, "session", None)
-        if (
-            db_model is not None
-            and session is not None
-            and isinstance(entity, db_model)
-        ):
-            current_entity = await session.get(db_model, entity.id)
-            if current_entity is None:
-                return None
-
-            for column in sqlalchemy.inspect(db_model).column_attrs:
-                field_name = column.key
-                if field_name in {"id", "lastchange"}:
-                    continue
-
-                if (
-                    getattr(entity, field_name, None) is None
-                    and getattr(current_entity, field_name, None) is not None
-                ):
-                    setattr(
-                        entity,
-                        field_name,
-                        getattr(current_entity, field_name),
-                    )
-
-        return await loader.update(entity=entity, extraValues=extraValues)
+        result = await loader.update(entity=entity, extraValues=extraValues)
+        if result is None:
+            raise ServiceExceptionWithCode(
+                code="update_failed",
+                msg="Update operation did not return a result"
+            )
+        return result
 
     @classmethod
     async def Delete(cls, ctx, entity) -> typing.Any:

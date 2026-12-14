@@ -121,13 +121,9 @@ class CallInsertGQLModel(InputModelMixin):
 
     id: typing.Optional[IDType] = None
 
-    createdby_id: typing.Optional[IDType] = strawberry.private(
-        default=None
-    )
+    createdby_id: strawberry.Private[typing.Optional[IDType]] = None
 
-    rbacobject_id: typing.Optional[IDType] = strawberry.private(
-        default=None
-    )
+    rbacobject_id: strawberry.Private[typing.Optional[IDType]] = None
 
 
 @strawberry.input(description="Input for updating a call")
@@ -146,9 +142,7 @@ class CallUpdateGQLModel:
     evaluation_end: typing.Optional[datetime.datetime] = strawberry.UNSET
     website: typing.Optional[str] = strawberry.UNSET
 
-    changedby_id: typing.Optional[IDType] = strawberry.private(
-        default=None
-    )
+    changedby_id: strawberry.Private[typing.Optional[IDType]] = None
 
 
 @strawberry.input(description="Input for deleting a call")
@@ -166,7 +160,7 @@ class CallMutation:
         permission_classes=[OnlyForAuthentized],
         extensions=[
             UserAccessControlExtension[CallInsertGQLModel](
-                roles=["plánovací administrátor"]
+                roles=["administrátor", "plánovací administrátor"]
             ),
             UserRoleProviderExtension[CallInsertGQLModel](),
             RbacProviderExtension[CallInsertGQLModel](),
@@ -198,7 +192,7 @@ class CallMutation:
         permission_classes=[OnlyForAuthentized],
         extensions=[
             UserAccessControlExtension[CallUpdateGQLModel](
-                roles=["plánovací administrátor"]
+                roles=["administrátor", "plánovací administrátor"]
             ),
             UserRoleProviderExtension[CallUpdateGQLModel](),
             LoadDataExtension[CallUpdateGQLModel]()
@@ -226,7 +220,7 @@ class CallMutation:
         permission_classes=[OnlyForAuthentized],
         extensions=[
             UserAccessControlExtension[CallDeleteGQLModel](
-                roles=["plánovací administrátor"]
+                roles=["administrátor", "plánovací administrátor"]
             ),
             UserRoleProviderExtension[CallDeleteGQLModel](),
             LoadDataExtension[CallDeleteGQLModel]()

@@ -3,6 +3,7 @@
     "provider_id": "d580f2b5-f680-483e-9a0b-4d0ae469b476",
     "name": "test_service_3",
     "label": "Test service 3",
-    "description": "Ukázka funkčnosti po úpravě v rámci testovacího programu.",
-    "website": "https://example.com/program"
+    "description": "Ukázka funkčnosti po úpravě v rámci testovacího programu 1.12.2026",
+    "website": "https://example.com/program",
+    "rbacobject_id": "d75d64a4-bf5f-43c5-9c14-8fda7aff6c09"
 }
