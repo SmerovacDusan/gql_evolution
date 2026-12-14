@@ -1,9 +1,26 @@
 # Deník
 
 ## TODO
-- [x] Otestovat spuštění main.py - funguje
+- [x] Otestovat spuštění main.py v DBDefinitions - funguje
 - [ ] Testovací data
 - [ ] Zjistit roli uživatele
+- [x] Otestovat spuštění main.py v ServiceDefinitions - funguje
+
+## 21. 11. 2026
+
+### Změny
+- Při částečné úpravě se neměněné (nezmíněné) hodnoty nezmění na None, ale zůstanou zachovány
+- Oprava problému s time zone způsobena při převodu z ISO formátu na datetime objekt
+- Přidán json soubor pro vytváření záznamů do databáze
+
+## 12. 11. 2026
+
+### Změny
+- Services - registrace services, metody
+
+### K vyřešení
+- Opravit chování při částečné aktualizaci, kdy dochází k přepisování nezměněných hodnot na `None`
+- Problém s time zone při převodu formátů
 
 ## 26. 10. 2026
 
