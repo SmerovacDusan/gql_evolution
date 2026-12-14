@@ -4,6 +4,7 @@ import logging
 import typing
 import uuid
 
+from pydantic_ai import result
 import sqlalchemy
 from uoishelpers.dataloaders.IDLoader import IDLoader
 
@@ -95,7 +96,13 @@ class BaseService(typing.Generic[T]):
     async def Update(cls, ctx, entity, extraValues=None) -> typing.Any:
         extraValues = extraValues or {}
         loader = await cls.getLoader(ctx)
-        return await loader.update(entity=entity, extraValues=extraValues)
+        result = await loader.update(entity=entity, extraValues=extraValues)
+        if result is None:
+            raise ServiceExceptionWithCode(
+                code="update_failed",
+                msg="Update operation did not return a result"
+            )
+        return result
 
     @classmethod
     async def Delete(cls, ctx, entity) -> typing.Any:
