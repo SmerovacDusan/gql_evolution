@@ -6,12 +6,28 @@
 - [ ] Zjistit roli uživatele
 - [x] Otestovat spuštění main.py v ServiceDefinitions - funguje
 
+## 15. 12. 2026
+
+### Změny
+- Přidání endpointů voyager, doc, ui a tests
+
+### K vyřešení
+- Otestovat endpointy
+
+## 14. 12. 2026
+
+### Změny
+- Oprava mutace update
+
 ## 21. 11. 2026
 
 ### Změny
 - Při částečné úpravě se neměněné (nezmíněné) hodnoty nezmění na None, ale zůstanou zachovány
 - Oprava problému s time zone způsobena při převodu z ISO formátu na datetime objekt
 - Přidán json soubor pro vytváření záznamů do databáze
+
+### K vyřešení
+- Mutace update nevrací chybovou hlášku, ale null / none hodnoty
 
 ## 12. 11. 2026
 
