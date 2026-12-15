@@ -5,11 +5,13 @@
 - [ ] Testovací data
 - [ ] Zjistit roli uživatele
 - [x] Otestovat spuštění main.py v ServiceDefinitions - funguje
+- [x] Otestovat endpointy - funguje
 
 ## 15. 12. 2026
 
 ### Změny
 - Přidání endpointů voyager, doc, ui a tests
+- Oprava problému s lastchange v CallsGQLModel (test na endpointu tests prochází)
 
 ### K vyřešení
 - Otestovat endpointy
