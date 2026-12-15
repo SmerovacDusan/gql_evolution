@@ -41,47 +41,56 @@ class CallGQLModel(BaseGQLModel):
 
     program_id: IDType = strawberry.field(
         description="ID of the program this call belongs to",
-        permission_classes=[OnlyForAuthentized]
+        permission_classes=[OnlyForAuthentized],
+        default=None
     )
 
     name: str = strawberry.field(
         description="Internal name of the call",
-        permission_classes=[OnlyForAuthentized]
+        permission_classes=[OnlyForAuthentized],
+        default=None
     )
 
     label: str = strawberry.field(
         description="Displayed name of the call",
-        permission_classes=[OnlyForAuthentized]
+        permission_classes=[OnlyForAuthentized],
+        default=None
     )
 
     description: typing.Optional[str] = strawberry.field(
         description="Description of the call",
-        permission_classes=[OnlyForAuthentized]
+        permission_classes=[OnlyForAuthentized],
+        default=None
     )
 
     announced: typing.Optional[datetime.datetime] = strawberry.field(
         description="Date when the call was announced",
-        permission_classes=[OnlyForAuthentized]
+        permission_classes=[OnlyForAuthentized],
+        default=None
     )
 
     submission_start: typing.Optional[datetime.datetime] = strawberry.field(
         description="Start of the submission period",
-        permission_classes=[OnlyForAuthentized]
+        permission_classes=[OnlyForAuthentized],
+        default=None
     )
 
     submission_end: typing.Optional[datetime.datetime] = strawberry.field(
         description="End of the submission period",
-        permission_classes=[OnlyForAuthentized]
+        permission_classes=[OnlyForAuthentized],
+        default=None
     )
 
     evaluation_end: typing.Optional[datetime.datetime] = strawberry.field(
         description="End of the evaluation period",
-        permission_classes=[OnlyForAuthentized]
+        permission_classes=[OnlyForAuthentized],
+        default=None
     )
 
     website: typing.Optional[str] = strawberry.field(
         description="Website of the call",
-        permission_classes=[OnlyForAuthentized]
+        permission_classes=[OnlyForAuthentized],
+        default=None
     )
 
 
